@@ -39,11 +39,12 @@ const PedidosView = {
 
         for (const p of pedidos) {
             const tr = document.createElement('tr');
+            //muestra cantidad_total (que calcula el backend); si no llega, usa el número de líneas del pedido; y si tampoco, 0
             tr.innerHTML = `
                 <td>${p.id}</td>
                 <td>Mesa ${p.mesa_id}</td>
                 <td>${p.fecha} ${p.hora}</td>
-                <td>${p.detalles?.length ?? 0} productos</td>
+                <td>${p.cantidad_total ?? p.detalles?.length ?? 0} productos</td>
                 <td>$${Number(p.total).toLocaleString()}</td>
                 <td><span class="badge badge-${this.getBadge(p.estado)}">${p.estado}</span></td>
                 <td>
