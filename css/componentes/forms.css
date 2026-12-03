@@ -29,7 +29,7 @@
 .form-control:focus {
     border-color: var(--dorado);
     background: var(--bg-2);
-    box-shadow: 0 0 0 3px var(--dorado-light), 0 0 10px rgba(201,168,76,.07);
+    box-shadow: 0 0 0 3px var(--dorado-light), 0 0 10px rgba(232,121,154,.07);
 }
 
 .form-control:hover:not(:focus) {

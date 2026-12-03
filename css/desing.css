@@ -1,43 +1,49 @@
 :root,
 [data-theme="dark"] {
-    --bg:           #57b172;
-    --bg-2:         #10516b;
-    --bg-3:         #173b1d;
-    --bg-4:         #53e077;
-    --border:       #1d723d;
-    --border-light: #13884e;
+    --bg:           #ffeaf1;
+    --bg-2:         #ffffff;
+    --bg-3:         #fff5f8; 
+    --bg-4:         #ffdce8; 
+    --border:       #f4b6c8;
+    --border-light: #f7c8d6;
 
-    --text:         #f5f0e8;
-    --text-2:       #c8bfaf;
-    --text-3:       #8a8070;
+    --text:         #7a2f4a;
+    --text-2:       #9c3a5c;
+    --text-3:       #a65a77;
 
-    --dorado:         #c9a84c;
-    --dorado-hover:   #b8973b;
-    --dorado-light:   rgba(201,168,76,.15);
-    --primary:        #797a30;
-    --primary-hover:  #b8973b;
-    --primary-light:  rgba(201,168,76,.15);
+    --dorado:         #e8799a;
+    --dorado-hover:   #d9577f;
+    --dorado-light:   rgba(232,121,154,.16);
+    --primary:        #e8799a;
+    --primary-hover:  #d9577f;
+    --primary-light:  rgba(232,121,154,.16);
 
-    --salvia:         #7a9e7e;
-    --salvia-hover:   #699070;
-    --salvia-light:   rgba(122,158,126,.15);
+    --salvia:         #a78bfa;
+    --salvia-hover:   #8f70ea;
+    --salvia-light:   rgba(167,139,250,.16);
 
-    --success:      #7a9e7e;
-    --success-bg:   rgba(122,158,126,.14);
-    --warning:      #e0a84a;
-    --warning-bg:   rgba(224,168,74,.13);
-    --danger:       #d97b6c;
-    --danger-bg:    rgba(217,123,108,.13);
-    --info:         #8ab4c9;
-    --info-bg:      rgba(138,180,201,.13);
-    --secondary:    #8a8070;
-    --secondary-bg: rgba(138,128,112,.13);
+    --success:      #3f9d78;
+    --success-bg:   rgba(63,157,120,.14);
+    --warning:      #d98a2b;
+    --warning-bg:   rgba(217,138,43,.14);
+    --danger:       #d64567;
+    --danger-bg:    rgba(214,69,103,.12);
+    --info:         #6c8fd9;
+    --info-bg:      rgba(108,143,217,.14);
+    --secondary:    #a07a8c;
+    --secondary-bg: rgba(160,122,140,.14);
 
-    --gradient-main:   linear-gradient(135deg, #c9a84c 0%, #7a9e7e 100%);
-    --gradient-subtle: linear-gradient(135deg, rgba(201,168,76,.08) 0%, rgba(122,158,126,.08) 100%);
+    --gradient-main:   linear-gradient(135deg, #f7a1bd 0%, #e8799a 100%);
+    --gradient-subtle: linear-gradient(135deg, rgba(247,161,189,.12) 0%, rgba(232,121,154,.10) 100%);
 
-    --shadow:    0 2px 14px rgba(0,0,0,.4);
-    --shadow-lg: 0 8px 36px rgba(0,0,0,.55);
+    --shadow:    0 2px 12px rgba(232,121,154,.18);
+    --shadow-lg: 0 8px 28px rgba(194,71,111,.22);
+
+    --bg-dark:        var(--bg);
+    --text-primary:   var(--text);
+    --text-secondary: var(--text-2);
+    --text-muted:     var(--text-3);
+    --text-bright:    var(--text);
 
     --sidebar-w:  240px;
     --topbar-h:   60px;
@@ -196,7 +202,7 @@ body {
     color: var(--dorado);
     line-height: 1;
     letter-spacing: -1px;
-    text-shadow: 0 0 22px rgba(201,168,76,.25);
+    text-shadow: 0 0 22px rgba(232,121,154,.25);
 }
 
 .divider {
@@ -274,21 +280,21 @@ body {
     flex-shrink: 0;
 }
 
-.badge-success   { background: var(--success-bg);   color: var(--success);   border-color: rgba(122,158,126,.2); }
-.badge-warning   { background: var(--warning-bg);   color: var(--warning);   border-color: rgba(224,168,74,.2);  }
-.badge-danger    { background: var(--danger-bg);    color: var(--danger);    border-color: rgba(217,123,108,.2); }
-.badge-info      { background: var(--info-bg);      color: var(--info);      border-color: rgba(138,180,201,.2); }
+.badge-success   { background: var(--success-bg);   color: var(--success);   border-color: rgba(63,157,120,.2); }
+.badge-warning   { background: var(--warning-bg);   color: var(--warning);   border-color: rgba(217,138,43,.2);  }
+.badge-danger    { background: var(--danger-bg);    color: var(--danger);    border-color: rgba(214,69,103,.2); }
+.badge-info      { background: var(--info-bg);      color: var(--info);      border-color: rgba(108,143,217,.2); }
 .badge-secondary { background: var(--secondary-bg); color: var(--secondary); border-color: rgba(138,128,112,.2); }
-.badge-primary   { background: var(--primary-light);color: var(--primary);   border-color: rgba(201,168,76,.2);  }
+.badge-primary   { background: var(--primary-light);color: var(--primary);   border-color: rgba(232,121,154,.2);  }
 
-.badge-pendiente    { background: var(--warning-bg);   color: var(--warning);   border-color: rgba(224,168,74,.2); }
-.badge-confirmada   { background: var(--success-bg);   color: var(--success);   border-color: rgba(122,158,126,.2); }
-.badge-cancelada    { background: var(--danger-bg);    color: var(--danger);    border-color: rgba(217,123,108,.2); }
+.badge-pendiente    { background: var(--warning-bg);   color: var(--warning);   border-color: rgba(217,138,43,.2); }
+.badge-confirmada   { background: var(--success-bg);   color: var(--success);   border-color: rgba(63,157,120,.2); }
+.badge-cancelada    { background: var(--danger-bg);    color: var(--danger);    border-color: rgba(214,69,103,.2); }
 .badge-finalizada   { background: var(--secondary-bg); color: var(--secondary); border-color: rgba(138,128,112,.2); }
-.badge-en_preparacion { background: var(--info-bg);    color: var(--info);      border-color: rgba(138,180,201,.2); }
-.badge-entregado    { background: var(--success-bg);   color: var(--success);   border-color: rgba(122,158,126,.2); }
-.badge-pagado       { background: var(--primary-light);color: var(--dorado);    border-color: rgba(201,168,76,.2);  }
-.badge-disponible   { background: var(--success-bg);   color: var(--success);   border-color: rgba(122,158,126,.2); }
-.badge-ocupada      { background: var(--danger-bg);    color: var(--danger);    border-color: rgba(217,123,108,.2); }
+.badge-en_preparacion { background: var(--info-bg);    color: var(--info);      border-color: rgba(108,143,217,.2); }
+.badge-entregado    { background: var(--success-bg);   color: var(--success);   border-color: rgba(63,157,120,.2); }
+.badge-pagado       { background: var(--primary-light);color: var(--dorado);    border-color: rgba(232,121,154,.2);  }
+.badge-disponible   { background: var(--success-bg);   color: var(--success);   border-color: rgba(63,157,120,.2); }
+.badge-ocupada      { background: var(--danger-bg);    color: var(--danger);    border-color: rgba(214,69,103,.2); }
 
 .hidden { display: none !important; }

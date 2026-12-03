@@ -38,7 +38,7 @@
 
 .sidebar-logo svg {
     flex-shrink: 0;
-    filter: drop-shadow(0 0 6px rgba(201,168,76,.45));
+    filter: drop-shadow(0 0 6px rgba(232,121,154,.45));
 }
 
 .sidebar-nav {
@@ -66,7 +66,7 @@
 .nav-item:hover {
     background: var(--dorado-light);
     color: var(--text);
-    border-left-color: rgba(201,168,76,.4);
+    border-left-color: rgba(232,121,154,.4);
 }
 
 .nav-item.active {
@@ -76,7 +76,7 @@
 }
 
 .nav-item.active svg {
-    filter: drop-shadow(0 0 4px rgba(201,168,76,.6));
+    filter: drop-shadow(0 0 4px rgba(232,121,154,.6));
 }
 
 .nav-item svg { flex-shrink: 0; }

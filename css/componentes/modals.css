@@ -2,7 +2,7 @@
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(10,10,20,.72);
+    background: rgba(122,47,74,.45);
     backdrop-filter: blur(6px);
     z-index: 200;
     align-items: center;
@@ -70,7 +70,7 @@
 
 .modal-close:hover {
     background: var(--danger-bg);
-    border-color: rgba(217,123,108,.35);
+    border-color: rgba(214,69,103,.35);
     color: var(--danger);
 }
 
@@ -95,9 +95,9 @@
     border: 1px solid transparent;
 }
 
-.modal-alert.success { background: var(--success-bg); color: var(--success); border-color: rgba(122,158,126,.25); }
-.modal-alert.error   { background: var(--danger-bg);  color: var(--danger);  border-color: rgba(217,123,108,.25); }
-.modal-alert.warning { background: var(--warning-bg); color: var(--warning); border-color: rgba(224,168,74,.25);  }
+.modal-alert.success { background: var(--success-bg); color: var(--success); border-color: rgba(63,157,120,.25); }
+.modal-alert.error   { background: var(--danger-bg);  color: var(--danger);  border-color: rgba(214,69,103,.25); }
+.modal-alert.warning { background: var(--warning-bg); color: var(--warning); border-color: rgba(217,138,43,.25);  }
 
 @keyframes overlayIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes modalIn {
