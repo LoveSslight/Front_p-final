@@ -3,126 +3,214 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--bg);
     position: relative;
     overflow: hidden;
+    background:
+        url('../../resources/restaurant.jpg') center / cover no-repeat,
+        linear-gradient(160deg, #ffe3ec 0%, #ffc9db 55%, #ffb3cc 100%);
 }
 
-.login-bg {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-}
-
-.login-bg-grid {
-    position: absolute;
-    inset: 0;
-    background-image:
-        linear-gradient(rgba(201,168,76,.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(201,168,76,.04) 1px, transparent 1px);
-    background-size: 44px 44px;
-    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
-}
+.login-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.login-bg-grid { display: none; }
 
 .login-bg-orb {
     position: absolute;
     border-radius: 50%;
-    filter: blur(100px);
-    opacity: .18;
+    filter: blur(90px);
+    opacity: .5;
     animation: orbFloat 11s ease-in-out infinite;
 }
-
 .login-bg-orb:nth-child(2) {
-    width: 500px; height: 500px;
-    background: radial-gradient(circle, #c9a84c, transparent 70%);
+    width: 420px; height: 420px;
+    background: radial-gradient(circle, #ffffff, transparent 70%);
     top: -120px; left: -120px;
-    animation-delay: 0s;
 }
-
 .login-bg-orb:nth-child(3) {
     width: 380px; height: 380px;
-    background: radial-gradient(circle, #7a9e7e, transparent 70%);
-    bottom: -90px; right: -90px;
+    background: radial-gradient(circle, #ff8fb5, transparent 70%);
+    bottom: -100px; right: -100px;
     animation-delay: 4s;
+}
+
+.login-box-wrap {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 480px;
 }
 
 .login-box {
     position: relative;
     z-index: 2;
-    background: var(--bg-2);
-    border: 1px solid var(--border-light);
-    border-radius: var(--radius-lg);
-    padding: 40px 36px;
     width: 100%;
-    max-width: 400px;
-    box-shadow:
-        0 0 0 1px rgba(201,168,76,.07),
-        var(--shadow-lg);
-    animation: loginBoxIn .45s cubic-bezier(.34,1.56,.64,1);
+    padding: 56px 34px 30px;
+    background: #fff9fb;
+    border: 3px solid #e8799a;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 8px 8px 0 rgba(232, 121, 154, .45);
+    animation: loginBoxIn .45s cubic-bezier(.34, 1.56, .64, 1);
 }
 
-.login-theme-toggle {
-    position: fixed;
-    top: 20px; right: 20px;
-    z-index: 5;
-    width: auto;
-    padding: 7px 12px;
+.login-box::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 30px;
+    background:
+        radial-gradient(circle at 18px 15px, #fff 5px, transparent 6px),
+        radial-gradient(circle at 38px 15px, #fff 5px, transparent 6px),
+        radial-gradient(circle at 58px 15px, #fff 5px, transparent 6px),
+        #f08fae;
 }
 
-.login-logo { text-align: center; margin-bottom: 30px; }
+.login-logo { text-align: center; margin-bottom: 26px; }
 
 .login-logo-icon {
-    width: 54px; height: 54px;
-    background: var(--gradient-main);
-    border-radius: var(--radius);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 14px;
-    box-shadow: 0 0 30px rgba(201,168,76,.4), 0 0 60px rgba(122,158,126,.15);
+    width: 104px;
+    height: 104px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    border: 4px solid #e8799a;
+    background:
+        url('../../resources/logo.jpg') center / cover no-repeat,
+        radial-gradient(circle at 30% 30%, #ffc2d6, #f48fb1);
+    box-shadow:
+        0 0 0 5px #fff,
+        0 0 0 8px #f4b6c8,
+        0 8px 18px rgba(232, 121, 154, .35);
 }
 
 .login-logo h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.4rem;
+    font-family: 'Fredoka', 'Poppins', sans-serif;
+    font-size: 1.7rem;
     font-weight: 700;
-    color: var(--text);
-    letter-spacing: .01em;
+    color: #d9577f;
+    letter-spacing: .04em;
+    text-transform: uppercase;
 }
 
-.login-logo p { font-size: .76rem; color: var(--text-3); margin-top: 5px; letter-spacing: .04em; }
+.login-logo p {
+    margin-top: 4px;
+    font-size: .8rem;
+    color: #c98aa0;
+    letter-spacing: .06em;
+}
 
-.login-form .form-control { padding: 10px 12px; font-size: .875rem; }
+.login-page .form-label {
+    color: #c2476f;
+    font-weight: 600;
+    letter-spacing: .05em;
+}
+
+.login-page .form-control {
+    padding: 11px 18px;
+    font-size: .9rem;
+    color: #9c3a5c;
+    background: #fff;
+    border: 2px solid #e8799a;
+    border-radius: 999px;
+}
+
+.login-page .form-control::placeholder { color: #e8a3b8; }
+
+.login-page .form-control:focus {
+    outline: none;
+    border-color: #d9577f;
+    box-shadow: 0 0 0 4px rgba(244, 143, 177, .3);
+}
+
+.login-page .btn-primary {
+    color: #fff;
+    font-weight: 700;
+    letter-spacing: .04em;
+    background: linear-gradient(135deg, #f7a1bd, #e8799a);
+    border: 2px solid #c95d80;
+    border-radius: 999px;
+    box-shadow: 0 4px 0 #c95d80;
+    transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+}
+
+.login-page .btn-primary:hover:not(:disabled) {
+    filter: brightness(1.05);
+    transform: translateY(-1px);
+    box-shadow: 0 5px 0 #c95d80, 0 8px 16px rgba(232, 121, 154, .4);
+}
+
+.login-page .btn-primary:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #c95d80;
+}
+
+.login-page .btn-primary:disabled { opacity: .7; cursor: wait; }
 
 .login-error {
-    background: var(--danger-bg);
-    border: 1px solid rgba(217,123,108,.25);
-    border-radius: var(--radius);
-    padding: 9px 12px;
-    font-size: .78rem;
-    color: var(--danger);
     display: flex;
     align-items: center;
     gap: 8px;
     margin-bottom: 14px;
+    padding: 9px 14px;
+    font-size: .78rem;
+    color: #b3263f;
+    background: #ffe3e8;
+    border: 2px solid #f4a3b4;
+    border-radius: 12px;
 }
 
 .login-footer {
-    text-align: center;
     margin-top: 22px;
-    font-size: .72rem;
-    color: var(--text-3);
-    letter-spacing: .03em;
+    text-align: center;
+    font-size: .74rem;
+    color: #d9577f;
+    letter-spacing: .05em;
 }
 
 @keyframes orbFloat {
-    0%,100% { transform: translate(0,0) scale(1); }
-    33%      { transform: translate(14px,-14px) scale(1.03); }
-    66%      { transform: translate(-10px,8px) scale(.98); }
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33%      { transform: translate(14px, -14px) scale(1.03); }
+    66%      { transform: translate(-10px, 8px) scale(.98); }
 }
 
 @keyframes loginBoxIn {
     from { opacity: 0; transform: translateY(18px) scale(.97); }
-    to   { opacity: 1; transform: translateY(0)   scale(1); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.deco {
+    position: absolute;
+    z-index: 3;          
+    width: 88px;
+    height: 88px;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+    filter: drop-shadow(0 4px 6px rgba(194, 71, 111, .25));
+}
+
+.deco-1 { top: -36px;    left: -40px;  animation: decoFlotar  4.2s ease-in-out infinite; }
+.deco-2 { top: -32px;    right: -38px; animation: decoBalancear 5s ease-in-out infinite; }
+.deco-3 { bottom: -34px; left: -36px;  animation: decoBalancear 4.6s ease-in-out infinite reverse; }
+.deco-4 { bottom: -36px; right: -40px; animation: decoFlotar  3.8s ease-in-out infinite; animation-delay: -1.5s; }
+
+@keyframes decoFlotar {
+    0%, 100% { transform: translateY(0)     rotate(-4deg); }
+    50%      { transform: translateY(-12px) rotate(4deg); }
+}
+
+@keyframes decoBalancear {
+    0%, 100% { transform: translateX(0)    rotate(-5deg); }
+    50%      { transform: translateX(12px) rotate(5deg); }
+}
+
+@media (max-width: 480px) {
+    .login-page { padding: 28px 26px; }
+    .deco { width: 54px; height: 54px; }
+    .deco-1 { top: -26px;    left: -14px; }
+    .deco-2 { top: -24px;    right: -12px; }
+    .deco-3 { bottom: -26px; left: -12px; }
+    .deco-4 { bottom: -26px; right: -14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .deco, .login-bg-orb { animation: none; }
 }
