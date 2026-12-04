@@ -17,6 +17,7 @@ const App = {
         this._initToastContainer();
         this._initGlobalErrorHandler();
         this._initSonidoLogo();
+        this._initCarruselFondo();
     },
 
     _initToastContainer() {
@@ -99,6 +100,40 @@ const App = {
         if (ctx.state === 'running') tocar();
         else ctx.resume().then(tocar).catch(() => {});
     },
+
+    _initCarruselFondo() {
+        const base = window.location.pathname.includes('/pages/') ? '../resources/' : 'resources/';
+        const imagenes = [
+            `${base}taro.jpg`,
+            `${base}cheese.jpg`,
+            `${base}bun-bun.jpg`,
+            `${base}hot-dog.jpg`,
+            `${base}toast.jpg`,
+            `${base}cheesecake.jpg`
+        ];
+
+        if (!imagenes.length) return;
+
+        const contenedor = document.createElement('div');
+        contenedor.className = 'bg-carrusel';
+
+        const slides = imagenes.map((src, index) => {
+            const slide = document.createElement('div');
+            slide.className = 'bg-carrusel-slide' + (index === 0 ? ' activo' : '');
+            slide.style.backgroundImage = `url('${src}')`;
+            contenedor.appendChild(slide);
+            return slide;
+        });
+
+        document.body.prepend(contenedor);
+
+        let indiceActual = 0;
+        setInterval(() => {
+            slides[indiceActual].classList.remove('activo');
+            indiceActual = (indiceActual + 1) % slides.length;
+            slides[indiceActual].classList.add('activo');
+        }, 5000);
+    }
 };
 
 document.addEventListener('DOMContentLoaded', () => App.init());
