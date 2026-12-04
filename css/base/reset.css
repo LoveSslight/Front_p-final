@@ -44,7 +44,7 @@ ul, ol {
 }
 
 ::-webkit-scrollbar {
-    width: 4px;
+    width: 10px;
     height: 4px;
 }
 

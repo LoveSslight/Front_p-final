@@ -36,6 +36,25 @@
     letter-spacing: .03em;
 }
 
+/* Logo circular con tu imagen: resources/img/logo.png */
+.sidebar-logo-img {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 3px solid var(--dorado);
+    background:
+        url('../../resources/logo.jpg') center / cover no-repeat,
+        radial-gradient(circle at 30% 30%, #ffc2d6, #f48fb1);
+    box-shadow: 0 0 0 3px #fff, 0 0 0 5px #f4b6c8;
+    cursor: pointer;
+    transition: transform .25s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.sidebar-logo-img:hover {
+    transform: scale(1.12) rotate(-6deg);
+}
+
 .sidebar-logo svg {
     flex-shrink: 0;
     filter: drop-shadow(0 0 6px rgba(232,121,154,.45));
