@@ -212,6 +212,14 @@ const ReservasView = {
         if (estadoGroup) estadoGroup.classList.add('hidden');
     },
 
+    /** Lleva la pantalla hasta el formulario y pone el cursor en el primer campo. */
+    irAlFormulario(idFormulario) {
+        const form = document.getElementById(idFormulario);
+        if (!form) return;
+        form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        form.querySelector('input, select, textarea')?.focus({ preventScroll: true });
+    },
+
     bindEventos() {
         document.getElementById('mesa-form').addEventListener('submit', (e) => {
             e.preventDefault();
@@ -235,6 +243,9 @@ const ReservasView = {
                     this.mesaSeleccionada = res.data.data;
                     document.getElementById('input-numero-mesa').value = this.mesaSeleccionada.numero;
                     document.getElementById('input-capacidad').value   = this.mesaSeleccionada.capacidad;
+                    this.irAlFormulario('mesa-form');
+                } else {
+                    UiService.toast(res?.data?.message || 'No se pudo cargar la mesa. Revise que ms-reservas esté encendido.', 'error');
                 }
             } else if (action === 'estado-mesa') {
                 await this.cambiarEstadoMesa(id);
@@ -264,6 +275,9 @@ const ReservasView = {
                     const estadoEl    = document.getElementById('input-estado-reserva');
                     if (estadoGroup) estadoGroup.classList.remove('hidden');
                     if (estadoEl)    estadoEl.value = r.estado;
+                    this.irAlFormulario('reserva-form');
+                } else {
+                    UiService.toast(res?.data?.message || 'No se pudo cargar la reserva. Revise que ms-reservas esté encendido.', 'error');
                 }
             } else if (action === 'cancelar-reserva') {
                 await this.cancelarReserva(id);

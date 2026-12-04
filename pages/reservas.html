@@ -171,6 +171,15 @@
                                 <label class="form-label">Observaciones</label>
                                 <textarea id="input-observaciones" class="form-control" placeholder="Observaciones adicionales" rows="2"></textarea>
                             </div>
+                            <div class="form-group hidden" id="grupo-estado-reserva">
+                                <label class="form-label">Estado</label>
+                                <select id="input-estado-reserva" class="form-control">
+                                    <option value="pendiente">Pendiente</option>
+                                    <option value="confirmada">Confirmada</option>
+                                    <option value="finalizada">Finalizada</option>
+                                    <option value="cancelada">Cancelada</option>
+                                </select>
+                            </div>
                             <div class="form-actions">
                                 <button type="submit" class="btn btn-primary">Guardar</button>
                                 <button type="button" class="btn btn-secondary" id="btn-cancelar-reserva">Cancelar</button>

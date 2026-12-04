@@ -129,6 +129,10 @@ const ProductosView = {
                 const res = await ProductosService.obtener(id);
                 if (res?.ok && res.data?.success) {
                     this.editar(res.data.data);
+                    const form = document.getElementById('producto-form');
+                    form?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                } else {
+                    UiService.toast(res?.data?.message || 'No se pudo cargar el producto. Revise que ms-productos esté encendido.', 'error');
                 }
             }
         });
