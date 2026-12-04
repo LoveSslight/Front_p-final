@@ -3,10 +3,9 @@ const App = {
         name:    'Restaurante XYZ',
         version: '1.0.0',
 
-        // Sonido al pasar el cursor sobre el logo
         sonidoLogo: {
             activo:  true,    // false = sin sonido
-            volumen: 0.15,    // de 0 (silencio) a 1 (muy fuerte); 0.1 a 0.2 es suave
+            volumen: 0.15, 
             archivo: '../resources/audio/miaw.mp3',  
         },
     },
@@ -35,7 +34,6 @@ const App = {
         });
     },
 
-    // ---------- Sonido del logo ----------
 
     _initSonidoLogo() {
         if (!this.config.sonidoLogo.activo) return;
@@ -64,12 +62,12 @@ const App = {
 
     _sonarLogo() {
         const ahora = performance.now();
-        if (ahora - this._ultimoSonido < 600) return;   // no se repite si pasas el cursor muy rápido
+        if (ahora - this._ultimoSonido < 600) return;   // no se repite si se pasa el cursor muy rápido
         this._ultimoSonido = ahora;
 
         const { volumen, archivo } = this.config.sonidoLogo;
 
-        // Opción A: tu propio archivo de audio
+        // Opción A: propio archivo de audio
         if (archivo) {
             const audio  = new Audio(archivo);
             audio.volume = volumen;
